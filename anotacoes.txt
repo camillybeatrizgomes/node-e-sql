@@ -1,0 +1,683 @@
+AULA 1 - Criando o projeto:
+
+  Para usuários de Windows, é recomendado trocar o terminal "PowerShell" para "CMD" 
+ou "Prompt de comando" para evitar problemas com a execução de comandos.
+  O comando npm init é usado para configurar o projeto. É uma etapa importante do 
+projeto, para definir as características do projeto, como a descrição, autor e 
+palavras-chave.
+  Após a conclusão do npm init, é criado um arquivo chamado package.json. Este 
+arquivo contém informações básicas do projeto e registrará todos os módulos e 
+suas versões que serão instalados posteriormente.
+
+AULA 2 - Criar arquivo app.js:
+
+  Cria um arquivo app.js e verificar se ele está funcionando corretamente. Adiciona 
+o comando console.log para que ele exiba a mensagem "Hello World". Depois, ele 
+executa o arquivo no terminal com o comando node app.js.
+  Quando a mensagem "Hello World" aparece no terminal, significa que o código 
+está funcionando.
+
+AULA 3 - Framework Express:
+
+  O processo de instalação é feito utilizando o comando npm install express no 
+terminal. 
+  Para verificar se o Express foi realmente instalado, existe duas formas: 
+verificando se o express foi adicionado ao arquivo package.json ou procurando a 
+pasta express dentro da pasta node_modules.
+
+  Para criar uma rota simples que retorna a mensagem "Hello World", primeiramente, 
+importar o módulo Express no arquivo app.js, um objeto app é criado para ter acesso 
+às funcionalidades do framework, e a rota principal (/) é definida usando app.get. 
+O método res.send() é usado para enviar a mensagem. E por fim, o servidor é criado usando app.listen() e configurado para rodar na porta 8080.
+
+AULA 4 - Nodemon:
+
+  Ao usar o comando node para rodar o servidor, qualquer modificação no código-fonte 
+não é refletida automaticamente no servidor, exigindo que o desenvolvedor finalize 
+e reinicie o servidor manualmente a cada alteração.
+  Para resolver esse problema, é introduzido o Nodemon, um utilitário que monitora 
+o código-fonte e reinicia o servidor automaticamente sempre que detecta uma mudança.
+  Para instalar o Nodemon, usamos o comando npm i nodemon. Após a instalação, em vez 
+de usar node app.js para rodar o projeto, o novo comando a ser utilizado é nodemon 
+app.js. Então, agora com uma alteração no código é exibida no navegador apenas com 
+a atualização da página, sem a necessidade de reiniciar o servidor manualmente.
+
+AULA 5 - Criar base de dados e tabela:
+
+  Primeiramente, é necessário ter o MySQL instalado no seu computador e instalar a 
+extensão "MySQL" no Visual Studio Code para facilitar o trabalho com o banco de dados.
+  Para conectar, você deve clicar em "Create Connection" e inserir as seguintes 
+informações:
+- Host: 127.0.0.1 (padrão) 
+- Username: root (padrão)
+- Port: 3306 (padrão) [02:17]
+- Password: A senha criada durante a instalação do MySQL.
+  Após a conexão, o servidor e a porta do MySQL aparecerão na lateral esquerda do 
+Visual Studio Code.
+  Para criar a base de dados, clique no sinal de "+" e digite o comando CREATE 
+DATABASE nome_do_projeto;
+  Para criar a tabela, use o comando CREATE TABLE produtos (...).
+  A tabela terá as seguintes colunas:
+- código: do tipo INTEGER, com AUTO_INCREMENT e PRIMARY KEY. A chave primária garante que não haverá produtos com o mesmo código.
+- nome: do tipo VARCHAR(50). O número 50 define o limite de caracteres para o nome do 
+produto.
+- valor: do tipo DOUBLE, para permitir números com casas decimais.
+- imagem: do tipo VARCHAR(50), onde será guardado o nome da imagem. O arquivo da 
+imagem será salvo em uma pasta separada para não sobrecarregar o banco de dados.
+
+AULA 6 - Criando conexão com o banco MySQL:
+
+ O processo começa com a instalação do módulo mysql2 usando o comando npm i mysql2. 
+Este módulo é a biblioteca que permite que o Node.js se comunique com o banco de 
+dados MySQL. Após a instalação, o instrutor mostra como criar um objeto de conexão.
+ Esse objeto de conexão é como uma "chave" que guarda as informações necessárias 
+para se conectar ao banco de dados. Ele inclui:
+- host: O endereço do servidor (normalmente localhost).
+- user: O nome de usuário do banco de dados (geralmente root).
+- password: A senha do usuário.
+- database: O nome do banco de dados que você quer acessar (no caso do vídeo, projeto).
+
+ Com o objeto de conexão criado, o instrutor demonstra como usar o método connection.
+connect() para testar se a conexão foi bem-sucedida. Ele mostra que, se houver um 
+erro (por exemplo, uma senha incorreta), uma mensagem de erro é exibida. Se a conexão 
+for feita com sucesso, uma mensagem de confirmação aparece no console, indicando que 
+o Node.js está pronto para interagir com o banco de dados.
+
+AULA 7 - Utilizando o express-handlebars:
+
+ O processo começa com a instalação do módulo express-handlebars via npm. Depois 
+de instalado, ele é importado para o arquivo principal da aplicação (app.js) e 
+configurado para que o servidor consiga trabalhar com ele.
+ Para que o Express Handlebars funcione, é preciso organizar as pastas do projeto 
+de uma maneira específica:
+
+- É necessário criar uma pasta views, que conterá os arquivos de template.
+- Dentro da pasta views, é criada uma subpasta chamada layouts.
+- Na pasta layouts, fica o arquivo principal chamado main.handlebars. Este arquivo é 
+o "esqueleto" da sua página HTML, contendo a estrutura básica (tags como <html>, 
+<head>, <body>, etc.). Dentro do main.handlebars, há uma tag especial, {{{body}}}, 
+que funciona como um "placeholder" para o conteúdo de outras páginas.
+
+ Depois de ter o esqueleto pronto, você pode criar outras páginas, como formulario.
+handlebars, diretamente na pasta views. Por fim, no arquivo app.js, você configura 
+uma rota que, em vez de enviar um arquivo HTML estático, usa o comando res.render() 
+para renderizar o arquivo .handlebars. O Express Handlebars então pega o conteúdo do 
+arquivo que você quer renderizar (formulario.handlebars) e o insere no "esqueleto" 
+(main.handlebars) na posição da tag {{{body}}}, gerando a página final para o usuário.
+
+AULA 8 - Bootstrap:
+
+ O Bootstrap é um framework de CSS e JavaScript que já possui estilos pré-definidos 
+para diversos elementos, como botões, tabelas e formulários.
+ O processo de instalação é feito via npm com o comando npm i bootstrap. Após a 
+instalação, o Bootstrap é adicionado à pasta node_modules do projeto.
+
+ Para que a aplicação consiga usar os arquivos do Bootstrap, é feita uma configuração 
+no arquivo app.js, usando o comando app.use para definir a pasta do Bootstrap como um 
+diretório acessível publicamente no servidor.
+  Em seguida, basta referenciar o arquivo CSS do Bootstrap no arquivo principal de 
+layout (main.handlebars) com a tag <link>. O link href deve apontar para o caminho 
+que foi configurado no app.js (/bootstrap).
+  Por fim, ao atualizar a página no navegador podemos ver que a fonte do texto foi 
+alterada, confirmando que o Bootstrap foi importado e está funcionando corretamente 
+no projeto.
+
+AULA 9 - Estruturando projeto front-end:
+
+ Para a estruturação de um formulário HTML para um projeto que integra Node.js e 
+MySQL, é importante usar as classes do Bootstrap para organizar e estilizar o 
+formulário.
+
+ Começando com a criação de um div com a classe container, que define a área útil da 
+página e se adapta a diferentes tamanhos de tela. Em seguida, utilizar a classe row para criar uma linha e a classe col-6 para criar uma coluna que ocupa 50% da largura do contêiner.
+ Para centralizar o formulário, é usada a classe offset-3, que cria uma margem de 
+três colunas à esquerda, posicionando o formulário no centro da página.
+ Para estilizar os campos do formulário e o botão de envio, são usadas as seguintes 
+classes do Bootstrap:
+
+- form-control: Esta classe é aplicada aos campos de entrada, dando a eles um estilo padronizado com bordas e cantos arredondados.
+- btn e btn-primary: A classe btn remove a estilização padrão do botão do navegador, e a classe btn-primary aplica uma cor de fundo azul, criando um visual mais atraente e moderno com um efeito de hover.
+
+ Ao final, o formulário está estruturado e estilizado, pronto para ser utilizado na 
+aplicação.
+
+AULA 10 - Estilizando projeto front-end:
+
+ Para adicionar estilos CSS a um formulário HTML em um projeto Node.js, existem duas 
+abordagens para estilizar a página: a primeira, adicionando o CSS diretamente no 
+arquivo Handlebars, e a segunda, de forma mais organizada, criando um arquivo CSS 
+separado.
+
+ Para começar, é importante adicionar uma tag <style> dentro do arquivo do formulário 
+(.handlebars) para inserir regras de CSS. Começando a adicionar margens ao topo do formulário e na parte inferior de cada campo de entrada para criar espaçamento. Também mostra como centralizar o botão de cadastro usando text-align: center.
+
+ Em seguida, para manter uma melhor organização do projeto, o código CSS em um 
+arquivo dedicado é uma melhor forma de organização do projeto. Seguindo os passos:
+
+- Criar uma pasta css e um arquivo estilo.css dentro dela.
+- Mover todo o código CSS da tag <style> para o novo arquivo.
+- Configurar o servidor no arquivo app.js para que ele consiga "servir" a pasta css como arquivos estáticos, usando express.static.
+
+ Por fim, devemos fazer a chamada do arquivo estilo.css no arquivo do formulário 
+usando a tag <link>, garantindo que os estilos sejam aplicados corretamente.
+ Reforçando que, embora a estilização direta no arquivo funcione, a prática de 
+separar o CSS em um arquivo externo é muito mais organizada e recomendada para projetos maiores.
+
+AULA 11 - Rota de cadastro:
+
+ O processo de configuração e manipulação de dados para cadastrar um produto, 
+incluindo seu nome, valor e imagem, é detalhado.
+
+ São abordados os seguintes tópicos: a configuração da tag form no HTML com action e 
+method para enviar os dados para a rota de cadastro, e a adição do atributo name aos 
+campos de entrada. É explicada a criação de uma rota de cadastro usando o método app.post no arquivo app.js.
+
+ A manipulação de dados é um ponto central, com a explicação da importância de 
+configurar a rota para receber dados de formulário e JSON usando express.json e express.urlencoded. Ao final, é realizado um teste para verificar se os dados são enviados e recebidos corretamente no terminal após o envio do formulário.
+
+AULA 12 - Upload de arquivos:
+
+ Para fazer upload de imagens em uma aplicação usando Node.js e MySQL, é necessário 
+adicionar o atributo enctype="multipart/form-data" à tag <form> no arquivo HTML, o que permite o envio de arquivos.
+
+ Em seguida, é preciso instalar a dependência express-fileupload para que a aplicação 
+Node.js possa processar os dados do formulário com o tipo multipart/form-data, usando o comando npm i express-fileupload. Após a instalação, a rota correspondente no arquivo app.js deve ser configurada para utilizar essa biblioteca. Com a configuração correta, os arquivos enviados podem ser acessados através de req.files, em vez de req.body.
+
+ Para salvar a imagem, utiliza-se o método mv() para mover o arquivo recebido para um 
+diretório específico do projeto, como uma pasta chamada imagens. O processo pode ser validado verificando se o arquivo foi salvo com sucesso na pasta de destino.
+
+AULA 13 - Cadastrar produtos:
+
+ O processo de cadastro é dividido em três etapas principais: a obtenção dos dados 
+do produto (nome, valor e nome da imagem) a partir das requisições, a criação da estrutura SQL para a inserção dos dados usando INSERT INTO e, finalmente, a execução do comando SQL para o cadastro efetivo.
+
+ Em seguida, é necessário lidar com os dados recebidos via formulário, utilizando 
+req.body para campos de texto e req.files para a imagem. A sintaxe SQL é construída utilizando template string para concatenar as informações de forma segura. A execução do comando SQL é realizada por meio de connection.query, que inclui uma função de retorno para verificar se o cadastro foi bem-sucedido ou se ocorreu algum erro. Por fim, podemos ver o resultado do que acontece em caso de erro de sintaxe e como redirecionar o usuário para a rota principal após o cadastro.
+
+AULA 14 - Seleção de arquivos:
+
+ Nessa etapa, iremos listar produtos de um banco de dados em uma página web. O foco 
+está na implementação de um sistema que exibe os produtos de forma dinâmica, utilizando Node.js e MySQL. O processo começa pela estruturação do layout HTML usando o framework Bootstrap, o que permite um design responsivo e organizado. Classes como container, row e col são utilizadas para criar um sistema de grade que organiza os elementos na tela.
+
+ Em seguida, começamos a tarefa da exibição das imagens dos produtos. É necessário 
+configurar o servidor para servir arquivos estáticos de uma pasta específica, o que é fundamental para que as imagens sejam carregadas corretamente no navegador.
+
+ A parte central dessa etapa é a integração dos dados do banco de dados com o 
+front-end. Utilizando uma sintaxe de laço de repetição ({{#each produtos}}), o sistema itera sobre a lista de produtos obtida do banco de dados. Para cada produto na lista, ele gera uma nova "caixa" ou "card" de produto, preenchendo as informações de forma automática. As variáveis dinâmicas ({{imagem}}, {{nome}}, {{valor}}) substituem os dados estáticos, garantindo que o conteúdo exibido na página seja sempre atualizado com as informações mais recentes do banco de dados.
+
+ O resultado final é uma página que lista todos os produtos de forma organizada e 
+profissional, com botões para futuras ações como "alterar" e "remover".
+
+AULA 15 - Estilizando a listagem de produtos: 
+
+ Nessa etapa iremos melhorar a aparência (estilização) de uma lista de produtos em 
+uma página web. O foco é corrigir problemas visuais e aplicar um design mais agradável usando CSS.
+ A estilização foi concentrada em duas classes principais de elementos: card (que 
+representa cada produto na lista) e textos (que contém o nome e o valor do produto).
+
+A Estilização dos Containers de Produtos (Classe .card):
+  Espaçamento Vertical: Foi adicionada uma margem superior de 40 pixels (margin-top: 40px;). Isso serviu para separar os "cards" (as caixas dos produtos) verticalmente uns dos outros, evitando que ficassem grudados.
+
+  Correção de Borda: Para resolver um problema visual onde a imagem parecia cortar a borda arredondada do card, um espaçamento interno de 5 pixels foi adicionado (padding: 5px;). O padding cria uma margem entre a borda do card e o conteúdo interno (a imagem), garantindo que a imagem não invada a área da borda arredondada.
+
+A Estilização dos Detalhes do Produto (Classe .textos):
+  Alinhamento Horizontal: Foi aplicado o comando display: flex; para que os elementos (nome e valor do produto) ficassem lado a lado, em vez de um embaixo do outro.
+
+  Distribuição de Conteúdo: O comando justify-content: space-between; foi utilizado para espaçar o nome do produto e o valor. Isso faz com que um elemento fique no canto esquerdo e o outro no canto direito da área de texto, criando um visual limpo e bem distribuído.
+
+  Melhoria na Leitura: Para destacar as informações de nome e valor, o estilo de fonte foi alterado para negrito (font-weight: bold;).
+
+  Espaçamento Adicional: Foi incluída uma margem superior de 30 pixels (margin-top: 30px;) para afastar o bloco de texto da imagem do produto que está logo acima.
+
+A Estilização dos Botões de Ação:
+  Separação dos Links: Foi aplicada uma margem superior de 5 pixels (margin-top: 5px;) a todos os links (a) que estão dentro do container do produto (.card a). Isso separou levemente os botões de "alterar" e "remover", que antes estavam muito próximos.
+
+Com essas alterações, a lista de produtos ficou mais organizada, com espaçamentos adequados e correções visuais, melhorando a experiência de quem visualiza a página.
+
+AULA 16 - Rota para remoção de produtos:
+
+ Nessa etapa, detalha a criação de uma rota para remover um produto em uma aplicação 
+web, focando em como passar as informações necessárias para a remoção.
+
+ O primeiro passo é modificar o link de "remover" na página onde os produtos estão 
+listados. O objetivo é garantir que, ao clicar, o sistema saiba exatamente qual produto excluir.
+ A URL do link é configurada para enviar duas informações cruciais para o servidor:
+
+  O Código do Produto (/remover/{{codigo}}): O trecho {{codigo}} é uma variável dinâmica que é substituída pelo código único do produto (a chave primária na base de dados). Este código é essencial para deletar o registro correto na tabela do banco de dados.
+
+  O Nome da Imagem (&{{imagem}}): O caractere & é usado para anexar um segundo dado à URL. O trecho {{imagem}} é substituído pelo nome do arquivo de imagem associado ao produto. O nome do arquivo é necessário porque, além de remover o registro do banco de dados, a imagem correspondente também deve ser excluída da pasta de arquivos do projeto para evitar que o servidor acumule imagens sem uso (lixo eletrônico).
+
+ Em seguida, no arquivo principal do servidor, é criada a rota que irá "ouvir" a 
+requisição de remoção.
+ Definição da Rota (app.get('/remover/:codigo/:imagem')):
+
+  O comando app.get() é usado para criar a rota de remoção, pois a ação é disparada por um clique em um link (requisição GET).
+
+  Os trechos :codigo e :imagem são definidos como parâmetros dinâmicos. Isso significa que a rota está pronta para capturar e armazenar os valores de código e nome da imagem enviados pela URL.
+
+A Função de Tratamento (function(req, res)):
+
+  Quando a rota é acessada, uma função é executada para processar a requisição (req) e enviar a resposta (res).
+
+  O comando req.params.codigo é usado para acessar o valor do código enviado pelo link.
+
+  O comando req.params.imagem é usado para acessar o nome do arquivo de imagem.
+
+ Esses valores são exibidos no terminal (console.log) para um teste inicial, 
+confirmando que o servidor está recebendo as informações corretas do produto a ser removido.
+ O comando res.send() é usado apenas para finalizar a requisição e evitar que o 
+navegador fique em um ciclo infinito de carregamento após o clique no link de remoção.
+
+ Em resumo, essa etapa garante que, ao clicar no botão "remover", o sistema capture 
+com sucesso o identificador do produto e o nome da sua imagem, preparando o projeto para as próximas etapas de exclusão no banco de dados e no sistema de arquivos.
+
+AULA 17 - Implementando a remoção de produtos: 
+
+ Nessa etapa iremos detalhar como implementar a função completa de remoção de 
+produtos, que envolve a exclusão tanto do registro no banco de dados quanto do arquivo de imagem associado no sistema de arquivos do servidor.
+
+ Para Manipulação de Arquivos no Servidor, primeiro, é necessário importar um módulo 
+nativo do Node.js chamado File System (FS).
+
+  Comando/Recurso: const fs = require('fs');
+
+ Detalhe: Este comando importa o módulo FS, que fornece as ferramentas necessárias 
+para interagir com o sistema de arquivos do computador, como ler, criar, renomear ou, no caso, remover arquivos (imagens) que estão no servidor. Por ser nativo, não requer instalação via npm.
+
+ O código de remoção é implementado na rota que foi criada para capturar a requisição 
+de exclusão, usando os parâmetros codigo e imagem que foram passados pela URL.
+
+ Para a Remoção do Registro no Banco de Dados, usamos o seguinte comando SQL:
+  Comando/Recurso: DELETE FROM produtos WHERE codigo = 'valor_do_codigo'
+
+ Detalhe: Esta é a consulta SQL que deleta o registro. O valor do código é obtido do 
+parâmetro da requisição (req.params.codigo). A consulta é executada e, se houver um erro, ele é reportado no terminal. Se a exclusão for bem-sucedida, o processo avança.
+
+ Para a Remoção do Arquivo de Imagem no Servidor, usamos o seguinte comando do 
+módulo FS:
+  Comando/Recurso: fs.unlink()
+
+ Detalhe: Após a remoção no banco de dados, o método unlink do módulo FS é chamado 
+para excluir o arquivo de imagem.
+
+Localização do Arquivo: É necessário construir o caminho completo para a imagem. Isso é feito combinando o diretório atual do projeto (__dirname), o nome da pasta de imagens (/imagens/) e o nome do arquivo recebido pelo parâmetro da requisição (req.params.imagem).
+
+Função de Retorno (Callback): Uma função de callback é fornecida para tratar possíveis erros durante a exclusão da imagem (por exemplo, se o arquivo não for encontrado). Caso ocorra um erro, uma mensagem é registrada no console.
+
+ Após todas as etapas de exclusão, o usuário é redirecionado para a página principal (res.redirect('/')). 
+Isso garante que a página seja recarregada e a lista de produtos seja atualizada, mostrando que o produto e sua imagem foram removidos com sucesso.
+
+AULA 18 - Rota para alteração de produtos:
+
+ Nessa etapa, será realizada a criação da rota inicial necessária para permitir a 
+alteração (edição) de produtos na aplicação. O foco é configurar a passagem do identificador único do produto para o servidor.
+
+ O primeiro passo é modificar o link "alterar" na lista de produtos para que 
+ele envie o código de identificação do produto ao servidor.
+  Caminho do Link: A rota é definida como /formulario-editar/{{codigo}}.
+
+Detalhe: O uso de {{codigo}} garante que, ao clicar no link de um produto específico, o código único desse produto seja anexado à URL. Este código é essencial para que o sistema saiba qual produto buscar para edição. A rota é nomeada de forma específica (formulario-editar) porque haverá uma rota subsequente que irá efetivamente processar a atualização no banco de dados.
+
+ Em seguida, é criada a rota no servidor que irá receber e processar essa 
+informação.
+  Comando/Recurso: app.get('/formulario-editar/:codigo', function(req, res) { ... })
+
+Detalhe: O comando app.get() configura a rota para escutar requisições no endereço definido. O trecho :codigo é um parâmetro de rota, que atua como um espaço reservado, permitindo que o servidor capture o valor enviado na URL (o código do produto).
+
+ A função de callback (que é executada quando a rota é acessada) tem um único 
+objetivo nesta etapa: verificar se o código do produto foi capturado corretamente.
+  Comando/Recurso: console.log(req.params.codigo)
+
+Detalhe: O comando acessa o parâmetro de rota (req.params) e exibe o valor do código no terminal. Isso serve como um teste para confirmar que a informação do front-end está chegando ao servidor com sucesso.
+  Comando/Recurso: res.send('legal')
+
+Detalhe: Um comando simples de resposta é enviado ao navegador para finalizar a requisição e evitar um loop infinito de carregamento, mesmo que a página exibida seja temporariamente em branco.
+
+ Em resumo, o processo configura o fluxo de informação: o clique do usuário envia 
+o código do produto via URL, e o servidor confirma que consegue receber esse código. Esta etapa prepara a fundação para a próxima, onde a aplicação usará esse código para buscar os dados do produto no banco e preencher um formulário de edição.
+
+AULA 19 - Formulário para edição de produtos:
+
+ A criação de um formulário de edição de produtos é uma etapa crucial no processo 
+de alteração de dados. O foco é adaptar um formulário existente para a finalidade de edição e garantir que ele seja exibido corretamente ao usuário.
+
+ Primeiramente, o formulário de cadastro de produtos existente foi duplicado e 
+renomeado para formulario-editar.handlebars.
+  - Remoção de Elementos: A listagem de produtos, que não é necessária na tela de edição, foi removida do novo arquivo.
+  - Atualização do Botão: O texto do botão principal foi alterado de "Cadastrar" para "Alterar".
+  - Definição da Ação: O atributo action do formulário foi ajustado para apontar para a nova rota de processamento, que será /editar.
+
+Dois elementos importantes foram adicionados para o processo de edição:
+
+  - Link de Retorno: Foi adicionado um botão "Cancelar" (ou equivalente) que permite ao usuário voltar à página principal (/). O link foi estilizado usando as classes do Bootstrap (btn e btn-secondary) para ter uma aparência de botão secundário.
+  - Campo Oculto para o Código: Um campo de entrada do tipo "number" com o nome código foi incluído. Este campo é vital, pois contém o identificador único do produto que está sendo editado. Em aulas futuras, este campo será alterado para o tipo "hidden" (type="hidden"), o que significa que o código estará presente no formulário, mas ficará invisível para o usuário, sendo enviado ao servidor para indicar qual registro deve ser modificado.
+
+ No servidor (app.js), a rota previamente criada para o endereço 
+/formulario-editar/:codigo foi modificada para, em vez de apenas registrar o código no console, renderizar o novo formulário.
+ O comando res.render('formulario-editar') é usado para carregar e exibir o novo 
+formulário ao usuário quando ele clica no link "alterar" de um produto.
+
+ Para corrigir a falta de estilo no formulário, que ocorreu após a duplicação do 
+arquivo, foram feitos ajustes na referência aos arquivos CSS (Bootstrap e customizados) no arquivo de layout principal (main.handlebars). Foi necessário adicionar a notação de navegação de diretório (../) aos links de estilo para garantir que eles fossem carregados corretamente em todas as rotas.
+
+ Por fim, foi ajustado o espaçamento entre o botão "Alterar" e o link "Cancelar" 
+usando CSS customizado (margin-top: 10px; no submit do formulário), garantindo que os botões ficassem bem alinhados e organizados.
+
+AULA 20 - Exibindo dados do produto via formulário:
+
+ Nessa parte, iremos buscar no banco de dados para um produto específico e como 
+preencher o formulário de edição com os dados atuais desse produto, incluindo sua imagem.
+
+ A rota de alteração de produto (/formulario-editar/:codigo) é modificada para 
+executar a busca no banco de dados.
+  Comando/Recurso: SQL SELECT * FROM produtos WHERE codigo = 'valor_do_codigo'
+
+Detalhe: É utilizado um comando SQL SELECT para buscar todas as colunas (*) da tabela produtos. A cláusula WHERE garante que apenas o produto que corresponde ao código (ID) enviado na URL seja retornado.
+ Quando é executado a aplicação, o comando SQL é executado no banco de dados.
+
+Tratamento de Erro: É incluída uma verificação para falhas. Se o comando SQL falhar, o erro é registrado no console do servidor.
+
+Tratamento de Sucesso: Se a execução for bem-sucedida, o resultado da consulta é armazenado. Como a busca é feita por um código único, o sistema tem certeza de que apenas um registro será retornado, então ele acessa apenas o primeiro elemento da lista de resultados (retorno[0]).
+
+ Os dados do produto (código, nome, valor e imagem) são passados para o template 
+formulario-editar.handlebars e usados para preencher os campos do formulário e exibir a imagem.
+  Preenchimento dos Campos (value="{{produto.nome}}")
+
+ Nos campos de "Nome" e "Valor", o atributo value é preenchido com as respectivas 
+propriedades do objeto produto que veio do banco de dados (ex: produto.nome, produto.valor). Isso garante que o formulário apareça com os dados atuais do produto.
+
+ O campo que contém o código do produto também é preenchido dinamicamente 
+(value="{{produto.codigo}}"). 
+
+Detalhe: O tipo do campo de código é alterado de number para hidden. Isso oculta o ID do produto do usuário final, mas garante que a informação seja enviada ao servidor quando o formulário for submetido, para que o sistema saiba qual produto atualizar.
+
+ A imagem do produto é exibida antes dos campos do formulário usando a tag <img>. 
+O caminho da imagem é construído usando a variável do template (src="../imagens/{{produto.imagem}}") para mostrar o arquivo correto.
+ Para garantir que a imagem não apareça muito grande, é aplicado um estilo 
+personalizado:
+  Comando/Recurso: CSS -> form img { width: 200px; margin: 40px; }
+
+Detalhe: No arquivo de estilos, é definida uma largura máxima (width: 200px;) para a imagem dentro do formulário e uma margem (margin: 40px;) para criar um espaçamento entre a imagem e os campos de texto.
+ Com esses passos, ao clicar em "Alterar" para um produto, o formulário é carregado 
+com o nome, valor e imagem atuais, pronto para o usuário fazer as modificações.
+
+AULA 21 - Rota para edição de produtos:
+
+ A criação da rota no servidor para processar a alteração de um produto, focando 
+em como capturar todos os dados do formulário, inclusive a informação sobre a imagem atual, que é crucial para uma possível substituição.
+
+ O formulário de edição (formulario-editar.handlebars) é ajustado para enviar 
+o nome da imagem que está atualmente salva no servidor, mesmo que o usuário não troque de imagem.
+  Comando/Recurso: <input type="hidden" name="nome_imagem" value="{{produto.imagem}}">
+
+Detalhe: É adicionado um novo campo oculto (type="hidden") ao formulário. O valor desse campo é o nome do arquivo da imagem que já está associada ao produto ({{produto.imagem}}). Este campo é invisível para o usuário, mas garante que o servidor receba o nome da imagem antiga. Ele é essencial para o processo de alteração, pois, se o usuário enviar uma nova imagem, a imagem antiga precisará ser identificada e excluída do servidor.
+
+ A rota de processamento de edição (/editar) é criada para receber e organizar 
+todos os dados enviados pelo formulário.
+  Comando/Recurso: app.post('/editar', function(req, res) { ... })
+
+Detalhe: A rota é definida usando o método POST para receber os dados do formulário de edição.
+Captura de Dados do Formulário (req.body):
+  - Nome e Valor: Os campos de texto (Nome e Valor) são capturados usando req.body.nome e req.body.valor.
+  - Código: O código do produto (que estava em um campo oculto) é capturado via req.body.codigo.
+  - Nome da Imagem Atual: O valor do campo oculto, ou seja, o nome da imagem que estava salva no servidor, é capturado via req.body.nome_imagem.
+Captura da Nova Imagem (req.files):
+  - imagem: Se o usuário optar por enviar uma nova imagem, ela é capturada usando req.files.imagem. 
+Detalhe: Se o usuário escolher um novo arquivo, ele é capturado separadamente usando req.files.imagem.
+
+ Por fim, é um importante realizar um teste, onde todos os valores capturados são 
+exibidos no console do servidor para confirmar que a rota de edição está funcionando e que todas as informações necessárias foram recebidas com sucesso: o nome, o valor e o código atualizados, o nome da imagem antiga e o nome da nova imagem (caso tenha sido enviada).
+ Com essa rota configurada, a aplicação está pronta para a próxima etapa, que é 
+executar o comando SQL de UPDATE no banco de dados e gerenciar a substituição do arquivo de imagem.
+
+AULA 22 - Resolvendo erro do upload:
+
+ A correção de um erro (bug) na rota de edição de produtos, que ocorria quando 
+o usuário alterava os dados de um produto, mas não enviava um novo arquivo de imagem. A solução implementada utiliza uma estrutura de tratamento de exceções para definir se a imagem deve ou não ser atualizada.
+
+O Problema: Erro de Propriedade Nula no Upload
+A rota de edição tentava capturar o nome do novo arquivo de imagem (req.files.imagem.name) sempre que o formulário era submetido. No entanto, se o usuário optasse por manter a imagem existente e não selecionasse um novo arquivo, o objeto req.files.imagem vinha como nulo. Tentar acessar uma propriedade (.name) de um objeto nulo resultava em um erro fatal (Cannot read properties of null).
+
+A Solução: Tratamento de Exceções (try...catch)
+Para resolver o problema, foi utilizada uma estrutura de tratamento de exceções (try...catch) para verificar se o objeto da nova imagem existe antes de tentar extrair seu nome.
+
+Bloco try:
+  O código que tenta extrair o nome da nova imagem (let imagem = req.files.imagem.name;) é colocado dentro do bloco try.
+  Lógica: Se o usuário tiver selecionado um arquivo, a operação de extração é bem-sucedida, o nome da nova imagem é capturado e a aplicação entende que "A imagem será alterada".
+
+Bloco catch:
+  Se o código dentro do bloco try falhar (o que acontece se o objeto da imagem for nulo), o programa desvia imediatamente para o bloco catch.
+  Lógica: Ao entrar no catch, o sistema reconhece que o usuário não enviou um novo arquivo e a variável imagem não será preenchida, indicando que "A imagem não será alterada".
+
+Essa estrutura define de forma robusta o tipo de edição que será realizada:
+  - Edição com Troca de Imagem: Se o try for bem-sucedido, o código da próxima aula saberá que deve atualizar o registro no banco de dados e excluir o arquivo de imagem antigo do servidor.
+  - Edição Sem Troca de Imagem: Se o código cair no catch, o sistema saberá que deve apenas atualizar o nome e o valor do produto no banco de dados, mantendo o nome da imagem antiga.
+
+ Com essa correção, a rota de edição consegue lidar com ambos os cenários sem gerar 
+erros, garantindo que o formulário funcione independentemente de o usuário escolher ou não um novo arquivo de imagem.
+
+AULA 23 - Implementando o comando SQL Update:
+
+ Nessa etapa, iremos implementar os comandos SQL de UPDATE dentro da rota de edição, 
+considerando os dois cenários: quando o usuário troca a imagem e quando decide manter a imagem original. Essa implementação é feita dentro dos blocos try e catch criados anteriormente.
+ No início do bloco try, que é executado quando uma nova imagem foi enviada pelo 
+formulário, é feita uma preparação para capturar o objeto completo da nova imagem.
+  Comando/Recurso: let imagem = req.files.imagem;
+
+Detalhe: A variável imagem é preenchida com o objeto completo do arquivo enviado (req.files.imagem), e não apenas com o seu nome. Isso é feito porque, em etapas futuras, o sistema precisará de mais propriedades desse objeto (além do nome) para manipular o arquivo no servidor.
+
+ Dentro do bloco try, é definido o comando SQL para atualizar o produto, incluindo 
+o nome e o valor, e também o nome da nova imagem.
+  Comando/Recurso: SQL UPDATE produtos SET nome = 'novo_nome', valor = novo_valor, imagem = 'nome_da_nova_imagem' WHERE codigo = 'codigo_do_produto'
+
+Detalhe:
+- Atualização de Nome e Valor: As colunas nome e valor são atualizadas com os dados das variáveis capturadas do formulário (nome e valor). O nome é colocado entre apóstrofos porque é uma string, mas o valor (sendo numérico) não precisa.
+- Atualização da Imagem: A coluna imagem é atualizada. O valor da nova imagem é extraído da variável de objeto criada no passo anterior: imagem.name. Isso garante que o nome do novo arquivo de imagem seja gravado no banco de dados.
+- Cláusula WHERE: A condição WHERE codigo = codigo_do_produto é essencial, pois ela garante que apenas o registro do produto com aquele código único seja alterado.
+
+ O bloco catch é executado quando o usuário altera apenas o nome e/ou o valor, mas 
+não envia uma nova imagem.
+  Comando/Recurso: SQL UPDATE produtos SET nome = 'novo_nome', valor = novo_valor WHERE codigo = 'codigo_do_produto'
+
+Detalhe: A estrutura SQL é copiada do bloco try, mas a atualização da coluna imagem é removida. Isso assegura que o nome da imagem antiga que já está no banco de dados seja preservado, e apenas o nome e o valor do produto sejam atualizados.
+
+ Com essa implementação, a rota de edição está preparada para executar a atualização 
+no banco de dados, lidando com os dois cenários de manipulação da imagem de forma segura e correta.
+
+AULA 24 - Executar comandos SQL para atualizar produtos:
+
+ Nessa parte, iremos fazer a implementação completa da funcionalidade de edição 
+(atualização) de produtos, executando o comando SQL de UPDATE e realizando a complexa manipulação de arquivos de imagem no servidor, considerando os dois cenários: com e sem troca de imagem.
+
+ O bloco try é executado quando o usuário escolheu uma nova imagem no formulário, 
+além de alterar o nome e/ou o valor do produto.
+  - Execução SQL: O comando UPDATE (preparado na aula anterior) é executado na conexão com o banco de dados.
+  - Tratamento de Erro: É verificada a ocorrência de erros na execução do SQL. Caso o comando falhe (por sintaxe, por exemplo), a execução é interrompida.
+  - Remoção da Imagem Antiga: Se o comando SQL for bem-sucedido, o sistema procede à manipulação dos arquivos.
+    Comando/Recurso: fs.unlink()
+
+Detalhe: É utilizado o módulo File System (FS) para remover o arquivo de imagem antiga do servidor. O caminho do arquivo é montado usando o diretório atual e a variável nome_imagem (que contém o nome do arquivo antigo, capturado do campo oculto do formulário). Um callback é adicionado para registrar falhas caso a imagem não possa ser removida.
+
+Cadastro da Nova Imagem:
+  Comando/Recurso: imagem.mv()
+
+Detalhe: A nova imagem é movida para o diretório de imagens do projeto. O objeto imagem (que é o arquivo recém-chegado) tem o método mv() que executa essa tarefa, completando a substituição do arquivo no servidor.
+
+ O bloco catch é executado quando o usuário não escolheu uma nova imagem, mas alterou 
+apenas o nome e/ou o valor do produto.
+  - Execução SQL: O comando UPDATE (também preparado na aula anterior, mas sem a cláusula de atualização da imagem) é executado.
+
+Detalhe: Como o comando não inclui a coluna imagem, o nome da imagem no banco de dados é preservado.
+  - Tratamento de Erro: Similar ao bloco try, é feita uma verificação para erros de SQL.
+  - Manipulação de Imagem: Nenhuma manipulação de arquivo é necessária neste bloco, pois a imagem antiga deve ser mantida.
+
+Para ambos os cenários (com e sem troca de imagem), a rota é finalizada com um redirecionamento para a página principal (res.redirect('/')). Isso recarrega a lista de produtos, confirmando visualmente que as alterações foram salvas com sucesso no banco de dados e que, se aplicável, a imagem foi trocada no sistema de arquivos. Com isso, o ciclo de edição de produtos é concluído, permitindo a atualização de qualquer informação ou apenas de parte dela.
+
+AULA 25 - Implementando mensagens:
+
+ Nesta etapa, iremos modificar a rota principal da aplicação para permitir a exibição 
+de mensagens de feedback (retorno) ao usuário, como "Produto cadastrado com sucesso" ou "Falha ao cadastrar". O foco é criar uma rota dinâmica que consegue receber um parâmetro de situação.
+
+ A rota principal do sistema, que carrega o formulário de cadastro e a lista de 
+produtos, é duplicada e modificada para aceitar um parâmetro na URL.
+  - Criação da Rota Dinâmica: A rota principal app.get('/') é copiada e alterada para app.get('/:situacao').
+
+Detalhe: O trecho /:situacao é um parâmetro de rota. Isso permite que o sistema chame essa rota com uma informação anexada (ex: /sucesso ou /erro).
+
+O valor que vier na URL é capturado e enviado para o template (front-end).
+  - Captura do Valor: O valor do parâmetro é capturado usando req.params.situacao.
+  - Envio para o Template: Ao renderizar a página principal (res.render('formulario')), o valor capturado é adicionado ao objeto de dados.
+    Comando/Recurso: situacao: req.params.situacao
+Detalhe: Isso cria uma variável chamada situacao no template formulario.handlebars, que conterá o texto enviado na URL (por exemplo, sucesso ou erro).
+
+Esta modificação prepara a aplicação para o uso de mensagens informativas:
+  - Feedback ao Usuário: Depois que o usuário executa uma ação (cadastrar, alterar ou excluir), o servidor pode redirecioná-lo para a rota principal, mas agora adicionando um status à URL (ex: res.redirect('/sucesso')).
+  - Condicional no Front-end: Na próxima etapa, o template usará a variável situacao para criar uma condição (if situacao == 'sucesso'). Dependendo dessa condição, será exibida uma mensagem visualmente estilizada (verde para sucesso e vermelho para falha), informando o resultado da operação.
+
+AULA 26 - Validação da rota de cadastro:
+
+ Nessa etapa, iremos implementar a validação de dados na rota de cadastro de produtos para garantir 
+que o usuário preencha corretamente o nome e o valor, e também para tratar erros inesperados (como a falta da imagem).
+ A primeira modificação feita na rota de cadastro (app.post('/cadastrar')) é envolver todo o código 
+de processamento dentro de uma estrutura try...catch.
+  - Bloco try: Contém o código que tenta executar a ação (captura de variáveis, manipulação de arquivos e execução do SQL).
+  - Bloco catch (Falha no Cadastro): Se qualquer erro inesperado ocorrer dentro do try (o caso mais comum sendo o usuário não enviar a imagem, o que causaria um erro ao tentar ler o arquivo), a aplicação é desviada para o catch.
+    Comando/Recurso: res.redirect('/falha-cadastro')
+
+Detalhe: Em caso de erro, o usuário é redirecionado para a rota principal, mas com o parâmetro /falha-cadastro, que, em etapas futuras, será usado para exibir uma mensagem de erro em vermelho.
+
+ Dentro do bloco try, antes de executar o comando SQL, é adicionada uma verificação lógica para garantir 
+que os campos obrigatórios foram preenchidos corretamente.
+  - Validação: A validação é feita através de uma estrutura if que verifica duas condições principais:
+  - Campos Vazios: Se a variável nome for uma string vazia (nome == "").
+  - Valor Não Numérico: Se o valor não for um número (isNaN(valor)). Esta verificação é crucial, pois usuários avançados podem inspecionar o código do navegador e alterar o tipo de um campo number para text, permitindo a inserção de letras.
+
+Redirecionamento em Caso de Falha na Validação:
+ Se alguma das condições acima for verdadeira, o código redireciona imediatamente para a rota de falha: 
+res.redirect('/falha-cadastro').
+
+Processamento em Caso de Sucesso na Validação (else):
+ Se a validação passar, o código avança para o bloco else, onde o comando SQL de inserção é executado 
+e o arquivo de imagem é salvo.
+
+ Ao final do processamento (dentro do else), após todas as operações serem concluídas sem erro, o sistema 
+redireciona o usuário para a rota principal com um parâmetro de sucesso.
+  Comando/Recurso: res.redirect('/ok-cadastro')
+
+Detalhe: O parâmetro /ok-cadastro é enviado para que, na próxima etapa, o front-end possa exibir uma mensagem de confirmação em tom verde, indicando que o produto foi registrado com sucesso.
+
+ Essa implementação garante que a aplicação seja mais robusta, prevenindo o cadastro de produtos incompletos 
+ou com dados inválidos e oferecendo feedback claro ao usuário sobre o resultado de sua ação.
+
+AULA 27 - Validação da rota de edição:
+
+ Nessa etapa, vamos implementar a validação de dados na rota de edição de produtos, assegurando que os 
+campos "Nome" e "Valor" sejam preenchidos corretamente antes de qualquer alteração no banco de dados.
+ Na rota de edição (app.post('/editar')), é introduzida uma estrutura condicional (if...else) para 
+verificar os dados recebidos.
+  Comando/Recurso: Estrutura if (nome == "" || valor == "" || isNaN(valor))
+
+A condição verifica três possíveis cenários de erro ou ausência de preenchimento:
+  - O campo nome está vazio (nome == "").
+  - O campo valor está vazio (valor == "").
+  - O campo valor não contém um número válido (isNaN(valor)). Esta verificação é crucial para impedir que caracteres não numéricos sejam inseridos no campo de valor, o que poderia corromper o banco de dados.
+
+ Se qualquer uma das condições de erro for verdadeira (o usuário deixou um campo em branco ou inseriu 
+um valor inválido), o sistema não executa a atualização e redireciona o usuário.
+  Comando/Recurso: res.redirect('/falha-edicao')
+
+Detalhe: O código é desviado para a rota principal com o parâmetro /falha-edicao. Em etapas futuras, esse parâmetro será usado para exibir uma mensagem de erro em destaque (geralmente em vermelho) no topo do formulário.
+
+ Se todas as validações forem aprovadas (o if retornar falso), o código é direcionado para o bloco else, 
+onde a edição é processada.
+ O bloco else contém toda a lógica de atualização, que inclui a estrutura try...catch (já implementada em 
+etapas anteriores) responsável por:
+  - Executar o comando SQL de UPDATE.
+  - Manipular os arquivos de imagem (remover a antiga e cadastrar a nova), se necessário.
+    Comando/Recurso: res.redirect('/ok-edicao')
+
+Detalhe: Após a conclusão bem-sucedida do UPDATE e da manipulação dos arquivos, o usuário é redirecionado com o parâmetro /ok-edicao. Isso informará à interface que a atualização foi concluída com sucesso e permitirá a exibição de uma mensagem de confirmação (geralmente em verde).
+
+ Essa implementação garante que a edição só será efetuada se os dados fornecidos pelo usuário forem 
+completos e válidos, tornando a aplicação mais segura e prevenindo erros na base de dados.
+
+AULA 28 - Validação da rota de remoção:
+
+ Nessa etapa, vamos implementar o tratamento de exceções (erros) na rota de remoção de produtos, garantindo 
+que o usuário receba um feedback adequado caso a exclusão falhe por qualquer motivo.
+ Na rota de remoção de produtos (app.get('/remover/:codigo')), todo o código de exclusão é encapsulado 
+por uma estrutura try...catch.
+  - Bloco try: Contém as operações que podem falhar, como a execução do comando SQL de DELETE, a remoção do arquivo de imagem do servidor (fs.unlink) e o redirecionamento em caso de sucesso.
+  - Bloco catch (Falha na Remoção): Se ocorrer qualquer falha durante as operações do try (por exemplo, erro na sintaxe SQL ou falha na exclusão do arquivo), o programa é desviado imediatamente para o catch.
+    Comando/Recurso: res.redirect('/falha-remover')
+
+Detalhe: Em caso de erro, o usuário é redirecionado para a rota principal com o parâmetro /falha-remover. Em etapas futuras, este parâmetro será usado para exibir uma mensagem de erro na interface.
+
+ Se todas as operações dentro do try forem executadas sem problemas, o produto é considerado removido com 
+sucesso.
+
+Conteúdo do try:
+  - Execução do comando SQL de DELETE (que remove o registro do banco de dados).
+  - Execução do comando para remover o arquivo de imagem do produto do diretório do servidor.
+    Comando/Recurso: res.redirect('/ok-remover')
+
+Detalhe: Após a exclusão bem-sucedida no banco e no sistema de arquivos, o usuário é redirecionado com o parâmetro /ok-remover, que será usado para exibir uma mensagem de sucesso (geralmente em verde) na interface.
+
+ Essa implementação de tratamento de exceções torna a rota de remoção mais robusta, pois garante que 
+qualquer falha na comunicação com o banco de dados ou no sistema de arquivos seja tratada de forma elegante, informando o erro ao usuário em vez de travar a aplicação.
+
+AULA 29 - Exibição de mensagens:
+
+ Nessa etapa, será implementado a exibição de mensagens de feedback (retorno) no 
+front-end, utilizando as variáveis de situação enviadas pela URL (como /ok-cadastro ou /falha-edicao) para exibir alertas visuais de sucesso ou erro.
+ O sistema de templates Handlebars, por padrão, só permite condicionais simples 
+(verdadeiro ou falso). Para realizar comparações de valores (se 'situação' é igual a 'ok-cadastro'), foi necessário criar uma função auxiliar, chamada Helper.
+ A implementação de um código JavaScript (o Helper) no arquivo principal do servidor 
+(app.js).
+
+Detalhe: Este código cria uma função chamada condicional_igualdade. Essa função recebe dois parâmetros de valor e verifica se eles são iguais. Se forem iguais, o conteúdo dentro da condicional no template é renderizado; caso contrário, é ignorado.
+
+ No template principal (formulario.handlebars), as mensagens são implementadas utilizando 
+o Helper recém-criado.
+
+Estrutura de Sucesso (Alertas Verdes):
+ É utilizada a condicional para verificar se a variável situacao (que veio da URL) é 
+igual a um dos status de sucesso (ok-cadastro, ok-edicao, ok-remover).
+ Se a condição for verdadeira, é renderizada uma div com as classes do Bootstrap alert 
+e alert-success, que exibem uma caixa de mensagem verde com o texto de sucesso correspondente (ex: "Produto cadastrado com sucesso").
+
+Estrutura de Falha (Alertas Vermelhos):
+ Similarmente, é utilizada a condicional para verificar os status de falha 
+(falha-cadastro, falha-edicao, falha-remover).
+ Se a condição for verdadeira, é renderizada uma div com as classes alert e alert-danger, 
+que exibem uma caixa de mensagem vermelha com um texto de aviso, como "Falha ao cadastrar o produto, tente novamente".
+
+Para melhorar a estética, foi adicionado um pequeno ajuste de estilo.
+  Comando/Recurso: CSS margin-top: 30px para a classe .alert.
+
+Detalhe: Esta margem no topo cria um espaçamento entre o topo da página e a caixa de mensagem, tornando-a mais fácil de ler e visualmente agradável.
+
+ Com essa implementação, a aplicação passa a oferecer um feedback instantâneo e claro 
+ao usuário, informando se qualquer ação (cadastro, edição ou remoção) foi concluída com sucesso ou se houve algum erro de validação/sistema.
+
+AULA 30 - Implementando o partials:
+
+ Nessa última etapa do projeto, será realizada a implementação de um Partial (ou Parcial) 
+no Handlebars, uma técnica para reutilizar blocos de código HTML/template em múltiplas páginas, mantendo o código do template principal mais limpo e organizado.
+ A estrutura de código responsável por exibir as mensagens de sucesso e erro (os alertas 
+verdes e vermelhos), que foi criada em aulas anteriores, é removida do template principal (formulario.handlebars).
+ Todo o bloco de código que continha as condicionais e as divs de alerta é recortado do 
+arquivo formulario.handlebars. O local onde estava o código fica apenas com um comentário.
+ É criada a estrutura de diretórios e arquivos necessária para o Handlebars reconhecer 
+o Partial.
+  - Criação da Pasta: Dentro da pasta views (onde ficam os templates), é criada uma nova subpasta chamada partials (é fundamental que o nome seja exatamente este para o Handlebars funcionar).
+  - Criação do Arquivo do Partial: Dentro da pasta partials, é criado um novo arquivo de template chamado mensagens.handlebars.
+  - Inserção do Código: O código das mensagens de feedback (recortado no primeiro passo) é colado dentro do arquivo mensagens.handlebars.
+
+O template principal é modificado para "chamar" o arquivo de Partial no local desejado.
+  Comando/Recurso: {{> mensagens}}
+
+Detalhe: No arquivo formulario.handlebars, no local onde o código das mensagens foi removido, é adicionada a sintaxe para incluir um Partial. A sintaxe {{> nome_do_partial}} diz ao Handlebars para buscar o template mensagens.handlebars dentro da pasta partials e renderizar seu conteúdo ali.
+
+ Com esta implementação, o código HTML/template das mensagens não polui mais o arquivo 
+principal e pode ser facilmente reutilizado em outras páginas que precisem exibir alertas, tornando o projeto mais modular e fácil de manter.
